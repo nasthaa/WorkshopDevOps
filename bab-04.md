@@ -1,6 +1,6 @@
 <a id="bab-04"></a>
 
-# Bab 4: Web Service Container Apache, Nginx, Reverse Proxy, dan TLS
+# Bab 4: Nginx, Apache, Flask, dan TLS dengan Docker Compose
 
 Topik utama: Apache httpd, Nginx, virtual host, reverse proxy, TLS.
 
@@ -355,6 +355,8 @@ Hapus image lokal hasil build bila diperlukan:
 ```bash
 docker compose down --rmi local
 ```
+
+![praktikum 13](assets/bab-4/praktikum-13.png)
 
 ## Checklist PASS
 
