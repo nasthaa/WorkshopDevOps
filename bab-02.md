@@ -80,7 +80,7 @@ docker rm -f web-public ubuntu-test
 
 ![praktikum 2](assets/bab-2/praktikum-02d.png)
 
-### 3. Dockerfile custom web statis
+### 3. Dockerfile Custom Web Statis
 
 Jalankan langkah berikut secara berurutan, lalu verifikasi hasil sebelum melanjutkan ke sub-langkah berikutnya.
 
@@ -126,16 +126,18 @@ curl http://localhost:9090
 - [x] Image pens-web:1.0 berhasil dibangun dan dijalankan.
 ![verifikasi 4](assets/bab-2/verifikasi-04.png)
 - [x] Mahasiswa dapat menjelaskan perbedaan EXPOSE dan -p.
-> Instruksi `EXPOSE 80` pada Dockerfile merupakan metadata yang mendokumentasikan port aplikasi (instruksi tersebut tidak otomatis membuka port ke luar host). Sedangkan, opsi `-p` adalah perintah deklarasi ports pada Compose untukmembuat pemetaan dari alamat dan port host ke port container, sehingga bisa diakses dari luar.
+> - Instruksi `EXPOSE 80` pada Dockerfile merupakan metadata yang mendokumentasikan port aplikasi (instruksi tersebut tidak otomatis membuka port ke luar host). Sedangkan, opsi `-p` adalah perintah deklarasi ports pada Compose untukmembuat pemetaan dari alamat dan port host ke port container, sehingga bisa diakses dari luar.
 
 ## Evaluasi dan Latihan Mandiri
 
 1. Mengapa penggunaan tag latest tidak dianjurkan untuk deployment yang harus reproducible?
-
+> - Penggunaan `latest` tidak diajurkan karena tag adalah nama yang dapat dipindahkan untuk menunjuk versi lain sehingga tag memudahkan manusia, tetapi tidak cukup untuk reproduksibilitas yang kuat. Sebagai solusinya, penggunaan base image dengan tag spesifik mengurangi ambiguitas dibanding latest, sementara pinning digest mengikat build pada content tertentu sehingga perubahan dilakukan secara sadar, terversi, dan dapat diverifikasi.
 2. Jelaskan peran containerd dan runc dalam arsitektur Docker.
-
+> - `containerd` berfungsi menerima delegasi dari Docker Daemon untuk mengelola keseluruhan lifecycle container, sedangkan `runc` merupakan low-level runtime ang bertugas membuat proses container sesuai dengan OCI Runtime Specification.
 3. Apa konsekuensi keamanan dari memasukkan user ke group docker?
-
+> - Konsekuensi keamanannya adalah keanggotaan dalam group docker memberikan kemampuan yang pada praktiknya setara dengan akses root, karena pengguna dapat menjalankan container privileged atau memasang filesystem host dan akses ke socket daemon harus dibatasi.
 4. Bandingkan layer image nginx:1.26-alpine dan image custom yang Anda buat.
-
+> - Image `nginx:1.26-alpine` berfungsi sebagai base image dasar yang memuat kumpulan layer filesystem resmi dari sistem operasi Alpine Linux beserta binary dan konfigurasi standar web server Nginx 1.26.
+> - Image custom (`pens-web:1.0`) mewarisi seluruh layer read-only milik nginx:1.26-alpine secara utuh (tanpa menyalin ulang isinya), lalu menambahkan satu layer baru di atasnya yang hanya menyimpan perubahan lokal berupa penyalinan file index.html (COPY index.html /usr/share/nginx/html/index.html) serta pembaruan metadata (LABEL, EXPOSE, CMD) sesuai instruksi dalam Dockerfile
 5. Kapan sebaiknya memilih VM daripada container?
+> - Ketika membutuhkan tingkat isolasi dan boundary keamanan yang lebih kuat, serta ketika membutuhkan Multi-OS dan workload legacy.
