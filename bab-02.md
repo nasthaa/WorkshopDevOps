@@ -6,15 +6,10 @@ Topik utama: containerization, Docker Engine, Docker CLI, Docker Desktop, Docker
 
 ## Tujuan Pembelajaran dan Kompetensi Utama
 
-**Setelah menyelesaikan bab ini, pembaca diharapkan mampu:**
-
-1. Menjelaskan perbedaan virtual machine dan container dari sisi isolasi, ukuran, startup time, dan overhead.
-
-2. Mengidentifikasi komponen Docker: client, daemon, registry, image, container, network, dan volume.
-
-3. Menginstal Docker Engine pada Ubuntu serta Docker Desktop pada Windows berbasis WSL2.
-
-4. Menjalankan container pertama, melakukan inspeksi image, melihat log, dan membangun image custom sederhana.
+- Menjelaskan perbedaan virtual machine dan container dari sisi isolasi, ukuran, startup time, dan overhead.
+- Mengidentifikasi komponen Docker: client, daemon, registry, image, ontainer, network, dan volume.
+- Menginstal Docker Engine pada Ubuntu serta Docker Desktop pada Windows berbasis WSL2.
+- Menjalankan container pertama, melakukan inspeksi image, melihat log, dan membangun image custom sederhana.
 
 ## Arsitektur Laboratorium dan Prasyarat Lingkungan
 
@@ -51,6 +46,7 @@ docker run hello-world
 ![praktikum 1](assets/bab-2/praktikum-01a.png)
 
 > Saat menjalankan perintah `curl ... | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg`, muncul prompt `File '/etc/apt/keyrings/docker.gpg' exists. Overwrite? (y/N)`. Prompt ini muncul karena file kunci GPG Docker sudah ada di sistem, yang mengindikasikan bahwa langkah penambahan repositori Docker pernah dilakukan sebelumnya. Setelah menjawab N, gpg meminta nama file baru, sehingga proses saya batalkan dengan `Ctrl+C` dan muncul pesan `gpg: signal Interrupt caught ... exiting`. Pesan ini hanya akibat pembatalan manual, bukan error.  
+> 
 > Untuk mendiagnosis apakah Docker memang sudah terpasang, saya menjalankan `docker pull nginx:1.26` tanpa `sudo`. Perintah berhasil dan image terunduh, sehingga terbukti Docker Engine sudah terpasang, daemon aktif, dan user saya sudah punya akses ke daemon. Karena itu langkah instalasi (unduh kunci GPG, tambah repositori, apt install, usermod) saya lewati dan praktikum dilanjutkan dari `docker version` dan `docker run hello-world`.
 
 ![praktikum 1](assets/bab-2/praktikum-01b.png)
@@ -132,27 +128,6 @@ curl http://localhost:9090
 - [x] Mahasiswa dapat menjelaskan perbedaan EXPOSE dan -p.
 > Instruksi `EXPOSE 80` pada Dockerfile merupakan metadata yang mendokumentasikan port aplikasi (instruksi tersebut tidak otomatis membuka port ke luar host). Sedangkan, opsi `-p` adalah perintah deklarasi ports pada Compose untukmembuat pemetaan dari alamat dan port host ke port container, sehingga bisa diakses dari luar.
 
-| Prinsip troubleshooting: Mulai dari status container, baca logs, cek network, cek volume, lalu validasi konfigurasi. Jangan langsung menghapus volume sebelum memahami apakah data masih dibutuhkan. |
-| --- |
-
-```bash
-docker compose ps
-docker compose logs --tail 100
-curl -v http://localhost:8080
-docker network ls
-docker volume ls
-docker inspect <container-name>
-```
-
-## Troubleshooting dan Analisis Hasil
-
-| Gejala | Penyebab yang mungkin | Tindakan korektif |
-| --- | --- | --- |
-| Gate berbeda antara lokal dan pipeline | Versi tool, input efektif, atau konfigurasi tidak sama | Pin versi; simpan konfigurasi efektif dan identitas artefak. |
-| Service sehat tetapi security gate gagal | Healthcheck hanya memeriksa availability | Tinjau policy, scan, identity, signature, dan evidence secara terpisah. |
-| Evidence tidak dapat ditelusuri | Commit, digest, waktu, atau owner tidak dicatat | Gunakan manifest evidence dan metadata yang konsisten. |
-| Deployment gagal dipulihkan | Rollback, backup, atau credential rotation belum diuji | Lakukan recovery exercise dan dokumentasikan hasilnya. |
-
 ## Evaluasi dan Latihan Mandiri
 
 1. Mengapa penggunaan tag latest tidak dianjurkan untuk deployment yang harus reproducible?
@@ -164,23 +139,3 @@ docker inspect <container-name>
 4. Bandingkan layer image nginx:1.26-alpine dan image custom yang Anda buat.
 
 5. Kapan sebaiknya memilih VM daripada container?
-
-## Format Laporan Praktikum
-
-Laporan Bab 2 dikumpulkan dalam PDF maksimum 5 halaman. Isi laporan harus menunjukkan bukti eksekusi, analisis, dan refleksi keamanan/operasional.
-
-Bukti minimum:
-
-- Screenshot docker compose ps atau docker ps yang menunjukkan service berjalan.
-
-- Screenshot hasil curl/browser/API/dashboard sesuai target bab.
-
-- Cuplikan log atau query yang membuktikan sistem bekerja.
-
-Analisis wajib:
-
-- Jelaskan satu masalah yang muncul dan cara Anda mendiagnosisnya.
-
-- Jelaskan risiko keamanan atau operasional yang relevan pada bab ini.
-
-- Berikan rekomendasi perbaikan bila lab ini akan dibawa ke production-like environment.

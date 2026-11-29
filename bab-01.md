@@ -54,8 +54,7 @@ docker info --format '{{json .SecurityOptions}}'
 ## Evaluasi dan Latihan Mandiri
 
 1. Mengapa DevSecOps tidak dapat direduksi menjadi penambahan scanner pada pipeline?
-> * Karena DevSecOps bukan sekadar penambahan scanner pada pipeline, melainkan sebuah sistem sosio-teknis di mana  hasil delivery dibentuk oleh interaksi manusia, proses, arsitektur, alat, dan kebijakan, sehingga tool yang baik tidak dapat mengompensasi tujuan yang saling bertentangan.  
-> Selain itu, secara kerangka kerja, DevSecOps merupakan pendekatan pengembangan dan pengoperasian perangkat lunak yang mengintegrasikan keamanan ke dalam keputusan, alur kerja, otomasi, dan tanggung jawab sepanjang siklus hidup sistem.
+> * Karena DevSecOps bukan sekadar penambahan scanner pada pipeline, melainkan sebuah sistem sosio-teknis di mana  hasil delivery dibentuk oleh interaksi manusia, proses, arsitektur, alat, dan kebijakan, sehingga tool yang baik tidak dapat mengompensasi tujuan yang saling bertentangan. Selain itu, secara kerangka kerja, DevSecOps merupakan pendekatan pengembangan dan pengoperasian perangkat lunak yang mengintegrasikan keamanan ke dalam keputusan, alur kerja, otomasi, dan tanggung jawab sepanjang siklus hidup sistem.
 2. Evidence apa yang membedakan klaim kontrol dari kontrol yang benar-benar terverifikasi?
 > * Evidence yang membedakannya adalah evidence as product atau artefak keluaran keamanan yang dapat digunakan oleh mesin (machine-readable) dan manusia (human-readable), bukan sekadar screenshot yang  tidak cukup sebagai sumber kebenaran karena sulit diproses ulang dan dapat kehilangan konteks.
 3. Bagaimana shared responsibility memengaruhi ownership risiko dan tindak lanjut temuan?
