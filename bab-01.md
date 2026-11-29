@@ -1,6 +1,6 @@
 <a id="bab-01"></a>
 
-# Bab 1 — Fondasi Teoretis dan Kerangka Kerja DevSecOps
+# Bab 1: Fondasi Teoretis dan Kerangka Kerja DevSecOps
 
 Topik utama: evolusi DevOps menuju DevSecOps, tanggung jawab bersama, shift-left dan shift-right, manajemen risiko, secure software development framework, software supply chain, security gate, bukti jaminan, serta pengukuran kematangan.
 

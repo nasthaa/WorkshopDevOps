@@ -1,6 +1,6 @@
 <a id="bab-02"></a>
 
-# Bab 2 — Konsep Container dan Instalasi Docker
+# Bab 2: Konsep Container dan Instalasi Docker
 
 Topik utama: containerization, Docker Engine, Docker CLI, Docker Desktop, Dockerfile, image layer.
 
@@ -84,7 +84,7 @@ docker rm -f web-public ubuntu-test
 
 ![praktikum 2](assets/bab-2/praktikum-02d.png)
 
-### 4. Dockerfile custom web statis
+### 3. Dockerfile custom web statis
 
 Jalankan langkah berikut secara berurutan, lalu verifikasi hasil sebelum melanjutkan ke sub-langkah berikutnya.
 
@@ -106,17 +106,31 @@ docker run -d --name pens-app -p 9090:80 pens-web:1.0
 curl http://localhost:9090
 ```
 
+![praktikum 3](assets/bab-2/praktikum-03a.png)
+
+> Saat menjalankan `docker run -d --name pens-app -p 9090:80 pens-web:1.0`, muncul error `Bind for 127.0.0.1:9090 failed: port is already allocated`. Artinya port `9090` di host bentrok karena sudah dipakai oleh proses lain.  
+> Container `pens-app` yang gagal saya hapus dengan `docker rm -f pens-app` lalu dijalankan ulang, tetapi port `9090` masih bentrok. Karena itu port host diganti menjadi `9091` dengan perintah `docker run -d --name pens-app -p 9091:80 pens-web:1.0`. Container berhasil berjalan dan `curl http://localhost:9091` menampilkan halaman "Docker Lab PENS". 
+> 
+> **Risiko dan rekomendasi:**  
+> Port host dipakai bersama oleh semua container, sehingga publikasi port yang tidak terkoordinasi mudah menimbulkan bentrok. Pada lingkungan production-like, port sebaiknya dialokasikan dan didokumentasikan, atau service internal tidak dipublikasikan ke host dan diakses lewat network Docker atau reverse proxy.
+
+![praktikum 3](assets/bab-2/praktikum-03b.png)
+
+![praktikum 3](assets/bab-2/praktikum-03c.png)
+
 ## Verifikasi dan Skenario Pengujian
 
-[ ] Docker Engine aktif dan docker version menampilkan Client serta Server.
-
-[ ] User non-root dapat menjalankan docker ps tanpa sudo.
-
-[ ] Container Nginx dapat diakses dari browser melalui port host.
-
-[ ] Image pens-web:1.0 berhasil dibangun dan dijalankan.
-
-[ ] Mahasiswa dapat menjelaskan perbedaan EXPOSE dan -p.
+- [x] Docker Engine aktif dan docker version menampilkan Client serta Server.
+![verifikasi 1](assets/bab-2/verifikasi-01.png)
+- [x] User non-root dapat menjalankan docker ps tanpa sudo.
+![verifikasi 2](assets/bab-2/verifikasi-02.png)
+- [x] Container Nginx dapat diakses dari browser melalui port host.
+![verifikasi 3](assets/bab-2/praktikum-02b.png)
+![verifikasi 3](assets/bab-2/praktikum-03c.png)
+- [x] Image pens-web:1.0 berhasil dibangun dan dijalankan.
+![verifikasi 4](assets/bab-2/verifikasi-04.png)
+- [x] Mahasiswa dapat menjelaskan perbedaan EXPOSE dan -p.
+> Instruksi `EXPOSE 80` pada Dockerfile merupakan metadata yang mendokumentasikan port aplikasi (instruksi tersebut tidak otomatis membuka port ke luar host). Sedangkan, opsi `-p` adalah perintah deklarasi ports pada Compose untukmembuat pemetaan dari alamat dan port host ke port container, sehingga bisa diakses dari luar.
 
 | Prinsip troubleshooting: Mulai dari status container, baca logs, cek network, cek volume, lalu validasi konfigurasi. Jangan langsung menghapus volume sebelum memahami apakah data masih dibutuhkan. |
 | --- |
