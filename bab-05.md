@@ -1,4 +1,4 @@
-<a id="bab-04"></a>
+<a id="bab-05"></a>
 
 # Bab 5: PostgreSQL, pgAdmin, Volume, Backup, dan Restore
 
@@ -257,7 +257,7 @@ echo "[PASS] Checksum: $checksum_file"
 
 ![praktikum 6](assets/bab-5/praktikum-06.png)
 
-## Script 7 — File `scripts/restore-test.sh`
+### File `scripts/restore-test.sh`
 
 > **Nama file:** `restore-test.sh`  
 > **Lokasi:** `~/docker-lab/bab-5/scripts/restore-test.sh`  
@@ -525,3 +525,6 @@ docker compose down -v
 ![checklist 9](assets/bab-5/checklist-09.png)
 - [x] Credential dan dump tidak masuk repository Git.
 ![checklist 10](assets/bab-5/checklist-10.png)
+> - `git check-ignore -v` menampilkan 3 baris, yaitu `.env` cocok dengan `.gitignore` baris 1, serta `backup/*.dump` dan `backup/*.sha256` cocok dengan baris 2 dan 3. Nama file dump dan checksum yang muncul membuktikan file backup-mu memang terabaikan.
+> - `git status --short` hanya memuat 7 file yang boleh masuk (`.env.example`, `.gitignore`, `compose.yaml`, `init/`, `pgadmin/`, dan dua script). Tidak ada `.env` maupun isi `backup/`.
+> - `git ls-files | grep ...` kosong, artinya tidak ada `.env`, `.dump`, atau `.sha256` yang terlacak.
