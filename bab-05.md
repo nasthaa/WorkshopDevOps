@@ -505,25 +505,25 @@ docker compose down -v
 
 ## Checklist PASS
 
-- [x] `docker compose config` tidak menghasilkan galat.
+- [x] `docker compose config` tidak menghasilkan galat.  
 ![checklist 1](assets/bab-5/checklist-01.png)
-- [x] PostgreSQL berstatus `healthy`.
+- [x] PostgreSQL berstatus `healthy`.  
 ![checklist 2](assets/bab-5/checklist-02.png)
-- [x] Tabel `students` dan data awal tersedia.
+- [x] Tabel `students` dan data awal tersedia.  
 ![checklist 3](assets/bab-5/checklist-03.png)
-- [x] pgAdmin dapat terhubung menggunakan hostname `postgres-db`.
+- [x] pgAdmin dapat terhubung menggunakan hostname `postgres-db`.  
 ![checklist 4](assets/bab-5/checklist-04.png)
-- [x] Data tetap tersedia setelah `docker compose down` dan `up`.
+- [x] Data tetap tersedia setelah `docker compose down` dan `up`.  
 ![checklist 5](assets/bab-5/checklist-05.png)
-- [x] Backup dump berukuran lebih dari nol.
+- [x] Backup dump berukuran lebih dari nol.  
 ![checklist 6](assets/bab-5/checklist-06.png)
-- [x] Checksum backup valid.
+- [x] Checksum backup valid.  
 ![checklist 7](assets/bab-5/checklist-07.png)
-- [x] Restore berhasil pada database `labdb_restore_test`.
+- [x] Restore berhasil pada database `labdb_restore_test`.  
 ![checklist 8](assets/bab-5/checklist-08.png)
-- [x] Jumlah dan isi record hasil restore sesuai database sumber.
+- [x] Jumlah dan isi record hasil restore sesuai database sumber.  
 ![checklist 9](assets/bab-5/checklist-09.png)
-- [x] Credential dan dump tidak masuk repository Git.
+- [x] Credential dan dump tidak masuk repository Git.  
 ![checklist 10](assets/bab-5/checklist-10.png)
 > - `git check-ignore -v` menampilkan 3 baris, yaitu `.env` cocok dengan `.gitignore` baris 1, serta `backup/*.dump` dan `backup/*.sha256` cocok dengan baris 2 dan 3. Nama file dump dan checksum yang muncul membuktikan file backup-mu memang terabaikan.
 > - `git status --short` hanya memuat 7 file yang boleh masuk (`.env.example`, `.gitignore`, `compose.yaml`, `init/`, `pgadmin/`, dan dua script). Tidak ada `.env` maupun isi `backup/`.
