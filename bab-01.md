@@ -18,8 +18,8 @@ Topik utama: evolusi DevOps menuju DevSecOps, tanggung jawab bersama, shift-left
 Praktikum ini membuat direktori kerja tunggal dan merekam versi komponen. Rekaman versi diperlukan karena hasil scan dan perilaku tool dapat berubah. Jalankan pada host Linux/VM yang memang disiapkan untuk laboratorium.
 
 ```bash
-mkdir -p ~/devsecops-lab/{app,policy,reports,sbom,keys}
-cd ~/devsecops-lab
+mkdir -p ~/bab-1/{app,policy,reports,sbom,keys}
+cd ~/bab-1
 docker version
 docker compose version
 git --version
@@ -28,11 +28,11 @@ curl --version
 docker info --format '{{json .SecurityOptions}}'
 ```
 
-![praktikum](assets/bab-1/praktikum.png)
+![praktikum](assets/bab-01/praktikum.png)
 
 > Rangkaian perintah ini berfungsi untuk membangun lingkungan kerja yang terstruktur sekaligus mencatat *baseline* teknis sistem. Dokumentasi versi dan kapabilitas keamanan *host* di awal sangat krusial agar seluruh hasil pengujian dan pemindaian kerentanan di tahap berikutnya bersifat konsisten, akurat, serta dapat direproduksi kembali.
-> * `mkdir -p ~/devsecops-lab/{app,policy,reports,sbom,keys}`: Membuat struktur folder kerja terpusat untuk memisahkan kode aplikasi, aturan kebijakan, hasil laporan scan, inventaris komponen (SBOM), dan kunci kriptografi.
-> * `cd ~/devsecops-lab`: Berpindah masuk ke direktori utama laboratorium agar seluruh aktivitas selanjutnya terisolasi di satu ruang kerja.
+> * `mkdir -p ~/bab-1/{app,policy,reports,sbom,keys}`: Membuat struktur folder kerja terpusat untuk memisahkan kode aplikasi, aturan kebijakan, hasil laporan scan, inventaris komponen (SBOM), dan kunci kriptografi.
+> * `cd ~/bab-1`: Berpindah masuk ke direktori utama laboratorium agar seluruh aktivitas selanjutnya terisolasi di satu ruang kerja.
 > * `docker version`: Memastikan Docker Engine terpasang dan akun pengguna memiliki izin akses ke Docker daemon tanpa error.
 > * `docker compose version`: Memverifikasi bahwa fitur orkestrasi multi-container menggunakan plugin versi 2 (`v2`) yang aktif dan didukung.
 > * `git --version`: Memastikan sistem kontrol versi tersedia untuk melacak perubahan kode dan konfigurasi.
@@ -43,13 +43,13 @@ docker info --format '{{json .SecurityOptions}}'
 ## Verifikasi dan Skenario Pengujian
 
 - [x] Docker daemon dapat diakses oleh akun praktikum dan docker compose menggunakan plugin.
-![verifikasi 1](assets/bab-1/verifikasi-01.png)
+![verifikasi 1](assets/bab-01/verifikasi-01.png)
 - [x] Direktori reports, sbom, dan keys tidak dipublikasikan sebagai web root.
-![verifikasi 2](assets/bab-1/verifikasi-02.png)
+![verifikasi 2](assets/bab-01/verifikasi-02.png)
 - [x] SecurityOptions menampilkan mekanisme host yang tersedia; hasil berbeda antardistribusi harus dicatat.
-![verifikasi 3](assets/bab-1/verifikasi-03.png)
+![verifikasi 3](assets/bab-01/verifikasi-03.png)
 - [x] Pembaca menulis satu paragraf threat statement: aset, aktor ancaman, jalur serangan, dan dampak.
-![verifikasi 4](assets/bab-1/verifikasi-04.png)
+![verifikasi 4](assets/bab-01/verifikasi-04.png)
 
 ## Evaluasi dan Latihan Mandiri
 

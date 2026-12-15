@@ -29,7 +29,7 @@ mkdir -p ~/docker-lab/bab-5/{init,backup,pgadmin,scripts}
 cd ~/docker-lab/bab-5
 ```
 
-![arsitektur](assets/bab-5/arsitektur.png)
+![arsitektur](assets/bab-05/arsitektur.png)
 
 Struktur yang akan dibuat:
 
@@ -75,9 +75,9 @@ chmod 600 .env
 
 File `.env` memudahkan interpolasi Compose, tetapi bukan secret manager. Jangan gunakan nilai laboratorium ini pada sistem produksi.
 
-![praktikum 1](assets/bab-5/praktikum-01a.png)
+![praktikum 1](assets/bab-05/praktikum-01a.png)
 
-![praktikum 1](assets/bab-5/praktikum-01b.png)
+![praktikum 1](assets/bab-05/praktikum-01b.png)
 
 ### 2. File `.gitignore`
 
@@ -93,7 +93,7 @@ backup/*.sha256
 backup/*.log
 ```
 
-![praktikum 2](assets/bab-5/praktikum-02.png)
+![praktikum 2](assets/bab-05/praktikum-02.png)
 
 ### 3. File `compose.yaml`
 
@@ -155,7 +155,7 @@ networks:
 
 Port PostgreSQL dan pgAdmin dibatasi ke loopback. Untuk eksperimen yang hanya menggunakan pgAdmin di dalam Compose, published port PostgreSQL dapat dihapus sehingga database sama sekali tidak terbuka ke host.
 
-![praktikum 3](assets/bab-5/praktikum-03.png)
+![praktikum 3](assets/bab-05/praktikum-03.png)
 
 ### 4. File `init/01-schema.sql`
 
@@ -182,7 +182,7 @@ CREATE INDEX IF NOT EXISTS idx_students_name
     ON students (name);
 ```
 
-![praktikum 4](assets/bab-5/praktikum-04.png)
+![praktikum 4](assets/bab-05/praktikum-04.png)
 
 ### 5. File `pgadmin/servers.json`
 
@@ -209,7 +209,7 @@ CREATE INDEX IF NOT EXISTS idx_students_name
 
 Hostname pgAdmin harus menggunakan `postgres-db`, bukan `localhost`, karena pgAdmin berjalan dalam container berbeda. Di dalam container pgAdmin, `localhost` berarti container pgAdmin itu sendiri.
 
-![praktikum 5](assets/bab-5/praktikum-05.png)
+![praktikum 5](assets/bab-05/praktikum-05.png)
 
 ### 6. File `scripts/backup.sh`
 
@@ -255,7 +255,7 @@ echo "[PASS] Backup: $dump_file"
 echo "[PASS] Checksum: $checksum_file"
 ```
 
-![praktikum 6](assets/bab-5/praktikum-06.png)
+![praktikum 6](assets/bab-05/praktikum-06.png)
 
 ### File `scripts/restore-test.sh`
 
@@ -314,7 +314,7 @@ docker compose exec -T postgres-db \
 echo "[PASS] Restore berhasil ke database: $restore_database"
 ```
 
-![praktikum 7](assets/bab-5/praktikum-07.png)
+![praktikum 7](assets/bab-05/praktikum-07.png)
 
 ### 8. Permission dan Validasi File
 
@@ -334,9 +334,9 @@ postgres-db
 pgadmin
 ```
 
-![praktikum 8](assets/bab-5/praktikum-08a.png)
+![praktikum 8](assets/bab-05/praktikum-08a.png)
 
-![praktikum 8](assets/bab-5/praktikum-08b.png)
+![praktikum 8](assets/bab-05/praktikum-08b.png)
 
 ### 9. Menjalankan Stack
 
@@ -354,7 +354,7 @@ http://localhost:5050
 
 Login menggunakan nilai `PGADMIN_DEFAULT_EMAIL` dan `PGADMIN_DEFAULT_PASSWORD` pada `.env`. Server “PostgreSQL Bab 5” akan tersedia; masukkan password PostgreSQL ketika diminta.
 
-![praktikum 9](assets/bab-5/praktikum-09a.png)
+![praktikum 9](assets/bab-05/praktikum-09a.png)
 
 > Saat menjalankan `docker compose up -d`, container `postgres-db` gagal start dengan error `ports are not available: exposing port TCP 127.0.0.1:5432`. Artinya port `5432` di host bentrok karena sudah dipakai oleh proses lain. Akibatnya container `pgadmin` ikut tertahan di status  `Created`, karena bergantung pada `postgres-db` yang harus `Healthy` terlebih dahulu.  
 > 
@@ -362,19 +362,19 @@ Login menggunakan nilai `PGADMIN_DEFAULT_EMAIL` dan `PGADMIN_DEFAULT_PASSWORD` p
 > 
 > **Risiko dan rekomendasi:** Port host dipakai bersama oleh semua proses di mesin, sehingga publikasi port yang tidak terkoordinasi mudah menimbulkan bentrok. Selain itu, mempublikasikan port database ke host memperluas permukaan serangan. Pada lingkungan production-like, port database sebaiknya tidak dipublikasikan sama sekali dan hanya diakses lewat network Docker internal, misalnya oleh pgAdmin atau aplikasi di network yang sama.
 
-![praktikum 9](assets/bab-5/praktikum-09b.png)
+![praktikum 9](assets/bab-05/praktikum-09b.png)
 
-![praktikum 9](assets/bab-5/praktikum-09c.png)
+![praktikum 9](assets/bab-05/praktikum-09c.png)
 
-![praktikum 9](assets/bab-5/praktikum-09d.png)
+![praktikum 9](assets/bab-05/praktikum-09d.png)
 
-![praktikum 9](assets/bab-5/praktikum-09e.png)
+![praktikum 9](assets/bab-05/praktikum-09e.png)
 
 > Login pgAdmin di `http://localhost:5050` gagal walaupun email dan password sesuai `.env`. Diagnosis log container (`docker compose logs pgadmin`) menunjukkan pgAdmin menolak email `admin@example.local` karena domain `.local` termasuk `special-use or reserved name`, sehingga akun admin tidak pernah dibuat. 
 > 
 > Perbaikan: Email diganti menjadi `admin@example.com` pada `.env` dan `.env.example`, kemudian volume `bab-5_pgadmin-data` dihapus agar inisialisasi diulang, karena variabel `PGADMIN_DEFAULT_*` hanya berlaku saat inisialisasi pertama. Volume PostgreSQL tidak dihapus sehingga data tetap aman. Login yang masih gagal di browser biasa teratasi dengan jendela incognito, yang mengindikasikan adanya autofill atau cookie lama.
 
-![praktikum 9](assets/bab-5/praktikum-09f.png)
+![praktikum 9](assets/bab-05/praktikum-09f.png)
 
 > ```bash
 > docker compose down
@@ -384,13 +384,13 @@ Login menggunakan nilai `PGADMIN_DEFAULT_EMAIL` dan `PGADMIN_DEFAULT_PASSWORD` p
 > sed -i 's/admin@example.local/admin@example.com/' .env.example
 > ```
 
-![praktikum 9](assets/bab-5/praktikum-09g.png)
+![praktikum 9](assets/bab-05/praktikum-09g.png)
 
-![praktikum 9](assets/bab-5/praktikum-09h.png)
+![praktikum 9](assets/bab-05/praktikum-09h.png)
 
-![praktikum 9](assets/bab-5/praktikum-09i.png)
+![praktikum 9](assets/bab-05/praktikum-09i.png)
 
-![praktikum 9](assets/bab-5/praktikum-09j.png)
+![praktikum 9](assets/bab-05/praktikum-09j.png)
 
 ### 10. Menguji Schema dan Data Awal
 
@@ -406,7 +406,7 @@ docker compose exec -T postgres-db \
 
 Keluaran harus menampilkan tabel `students` dan sedikitnya dua baris data awal.
 
-![praktikum 10](assets/bab-5/praktikum-10.png)
+![praktikum 10](assets/bab-05/praktikum-10.png)
 
 ### 11. Menguji Persistensi Volume
 
@@ -430,7 +430,7 @@ docker compose exec -T postgres-db \
 
 Record `31230003` harus tetap tersedia.
 
-![praktikum 11](assets/bab-5/praktikum-11.png)
+![praktikum 11](assets/bab-05/praktikum-11.png)
 
 ### 12. Backup
 
@@ -442,7 +442,7 @@ sha256sum --check backup/*.dump.sha256
 
 Jangan menyatakan backup berhasil hanya karena file ada. File harus berukuran lebih dari nol, checksum valid, dan restore harus diuji.
 
-![praktikum 12](assets/bab-5/praktikum-12.png)
+![praktikum 12](assets/bab-05/praktikum-12.png)
 
 ### 13. Restore Test
 
@@ -461,7 +461,7 @@ docker compose exec -T postgres-db \
   -c "SELECT nrp, name FROM students ORDER BY nrp;"
 ```
 
-![praktikum 13](assets/bab-5/praktikum-13.png)
+![praktikum 13](assets/bab-05/praktikum-13.png)
 
 ### 14. Monitoring Dasar
 
@@ -474,9 +474,9 @@ docker volume ls
 docker system df -v
 ```
 
-![praktikum 14](assets/bab-5/praktikum-14a.png)
+![praktikum 14](assets/bab-05/praktikum-14a.png)
 
-![praktikum 14](assets/bab-5/praktikum-14b.png)
+![praktikum 14](assets/bab-05/praktikum-14b.png)
 
 ### 15. Cleanup Aman
 
@@ -501,30 +501,30 @@ Perintah berikut menghapus volume dan seluruh data PostgreSQL serta pgAdmin. Jal
 docker compose down -v
 ```
 
-![praktikum 15](assets/bab-5/praktikum-15.png)
+![praktikum 15](assets/bab-05/praktikum-15.png)
 
 ## Checklist PASS
 
 - [x] `docker compose config` tidak menghasilkan galat.  
-![checklist 1](assets/bab-5/checklist-01.png)
+![checklist 1](assets/bab-05/checklist-01.png)
 - [x] PostgreSQL berstatus `healthy`.  
-![checklist 2](assets/bab-5/checklist-02.png)
+![checklist 2](assets/bab-05/checklist-02.png)
 - [x] Tabel `students` dan data awal tersedia.  
-![checklist 3](assets/bab-5/checklist-03.png)
+![checklist 3](assets/bab-05/checklist-03.png)
 - [x] pgAdmin dapat terhubung menggunakan hostname `postgres-db`.  
-![checklist 4](assets/bab-5/checklist-04.png)
+![checklist 4](assets/bab-05/checklist-04.png)
 - [x] Data tetap tersedia setelah `docker compose down` dan `up`.  
-![checklist 5](assets/bab-5/checklist-05.png)
+![checklist 5](assets/bab-05/checklist-05.png)
 - [x] Backup dump berukuran lebih dari nol.  
-![checklist 6](assets/bab-5/checklist-06.png)
+![checklist 6](assets/bab-05/checklist-06.png)
 - [x] Checksum backup valid.  
-![checklist 7](assets/bab-5/checklist-07.png)
+![checklist 7](assets/bab-05/checklist-07.png)
 - [x] Restore berhasil pada database `labdb_restore_test`.  
-![checklist 8](assets/bab-5/checklist-08.png)
+![checklist 8](assets/bab-05/checklist-08.png)
 - [x] Jumlah dan isi record hasil restore sesuai database sumber.  
-![checklist 9](assets/bab-5/checklist-09.png)
+![checklist 9](assets/bab-05/checklist-09.png)
 - [x] Credential dan dump tidak masuk repository Git.  
-![checklist 10](assets/bab-5/checklist-10.png)
+![checklist 10](assets/bab-05/checklist-10.png)
 > - `git check-ignore -v` menampilkan 3 baris, yaitu `.env` cocok dengan `.gitignore` baris 1, serta `backup/*.dump` dan `backup/*.sha256` cocok dengan baris 2 dan 3. Nama file dump dan checksum yang muncul membuktikan file backup-mu memang terabaikan.
 > - `git status --short` hanya memuat 7 file yang boleh masuk (`.env.example`, `.gitignore`, `compose.yaml`, `init/`, `pgadmin/`, dan dua script). Tidak ada `.env` maupun isi `backup/`.
 > - `git ls-files | grep ...` kosong, artinya tidak ada `.env`, `.dump`, atau `.sha256` yang terlacak.

@@ -48,7 +48,7 @@ mkdir -p ~/docker-lab/bab-7/{prometheus/rules,prometheus/tests,grafana/provision
 cd ~/docker-lab/bab-7
 ```
 
-![arsitektur](assets/bab-7/arsitektur.png)
+![arsitektur](assets/bab-07/arsitektur.png)
 
 Struktur akhir:
 
@@ -102,9 +102,9 @@ chmod 600 .env
 
 Credential tersebut bersifat sintetis. Pada lingkungan produksi, gunakan secret manager, TLS, rotasi credential, dan kontrol akses berdasarkan peran.
 
-![praktikum 1](assets/bab-7/praktikum-01a.png)  
+![praktikum 1](assets/bab-07/praktikum-01a.png)  
 
-![praktikum 1](assets/bab-7/praktikum-01b.png)  
+![praktikum 1](assets/bab-07/praktikum-01b.png)  
 
 ### 2. File `.gitignore`
 
@@ -119,7 +119,7 @@ reports/*
 *.log
 ```
 
-![praktikum 2](assets/bab-7/praktikum-02.png)
+![praktikum 2](assets/bab-07/praktikum-02.png)
 
 ### 3. File `compose.yaml`
 
@@ -228,7 +228,7 @@ networks:
 
 `privileged: true` pada cAdvisor merupakan pengecualian berisiko karena collector membaca metadata host dan runtime container. Konfigurasi ini hanya untuk laptop lab terisolasi. Pada lingkungan produksi, gunakan integrasi monitoring yang sesuai platform dan kurangi privilege berdasarkan hasil pengujian nyata.
 
-![praktikum 3](assets/bab-7/praktikum-03.png)
+![praktikum 3](assets/bab-07/praktikum-03.png)
 
 ### 4. File `prometheus/prometheus.yml`
 
@@ -268,7 +268,7 @@ scrape_configs:
 
 Timeout dibuat lebih pendek daripada interval scrape. Nilai 15 detik sesuai untuk observasi laboratorium, tetapi bukan angka universal untuk lingkungan produksi karena resolusi yang lebih rapat meningkatkan trafik, CPU, dan kebutuhan storage.
 
-![praktikum 4](assets/bab-7/praktikum-04.png)
+![praktikum 4](assets/bab-07/praktikum-04.png)
 
 ### 5. File `prometheus/rules/recording-rules.yml`
 
@@ -320,7 +320,7 @@ groups:
 
 Recording rule mengurangi pengulangan query dashboard. Nama rule menyatakan agregasi, rasio, dan jendela waktu agar semantiknya tidak ambigu.
 
-![praktikum 5](assets/bab-7/praktikum-05.png)
+![praktikum 5](assets/bab-07/praktikum-05.png)
 
 ### 6. File `prometheus/rules/alert-rules.yml`
 
@@ -386,7 +386,7 @@ groups:
 
 Threshold merupakan parameter eksperimen, bukan standar lingkungan produksi. Baseline, kapasitas host, karakter workload, dan SLO harus menentukan nilai operasional yang sebenarnya.
 
-![praktikum 6](assets/bab-7/praktikum-06.png)
+![praktikum 6](assets/bab-07/praktikum-06.png)
 
 ### 7. File `prometheus/tests/rules.test.yml`
 
@@ -422,7 +422,7 @@ tests:
 
 Unit test memeriksa logika rule secara deterministik tanpa menunggu kegagalan nyata. Runtime test tetap diperlukan karena unit test tidak membuktikan target, jaringan, atau notifikasi berfungsi.
 
-![praktikum 7](assets/bab-7/praktikum-07.png)
+![praktikum 7](assets/bab-07/praktikum-07.png)
 
 ### 8. File `grafana/provisioning/datasources/datasources.yml`
 
@@ -469,7 +469,7 @@ datasources:
 
 Datasource PostgreSQL akan berstatus gagal sampai prosedur integrasi opsional Bab 6 dijalankan. `sslmode: disable` hanya dapat diterima pada jaringan lab lokal; koneksi lingkungan produksi memerlukan verifikasi TLS.
 
-![praktikum 8](assets/bab-7/praktikum-08.png)
+![praktikum 8](assets/bab-07/praktikum-08.png)
 
 ### 9. File `grafana/provisioning/dashboards/provider.yml`
 
@@ -495,7 +495,7 @@ providers:
 
 Dashboard dibuat tidak dapat diedit melalui UI agar sumber konfigurasi tetap jelas. Perubahan dilakukan pada JSON dan dikaji melalui version control.
 
-![praktikum 9](assets/bab-7/praktikum-09.png)
+![praktikum 9](assets/bab-07/praktikum-09.png)
 
 ### 10. File `grafana/dashboards/bab-7-overview.json`
 
@@ -756,7 +756,7 @@ Dashboard dibuat tidak dapat diedit melalui UI agar sumber konfigurasi tetap jel
 }
 ```
 
-![praktikum 10](assets/bab-7/praktikum-10.png)
+![praktikum 10](assets/bab-07/praktikum-10.png)
 
 ### 11. File `scripts/verify-stack.sh`
 
@@ -832,7 +832,7 @@ echo "[PASS] Verifikasi dasar stack selesai."
 
 Status sukses query belum membuktikan result vector berisi data. Karena itu, mahasiswa tetap harus memeriksa nilai dan label melalui Prometheus atau Grafana.
 
-![praktikum 11](assets/bab-7/praktikum-11.png)
+![praktikum 11](assets/bab-07/praktikum-11.png)
 
 ### 12. File `scripts/connect-bab6.sh`
 
@@ -941,7 +941,7 @@ echo "[PASS] PostgreSQL Bab 6 terhubung dengan role read-only."
 
 Script menggunakan network tambahan dan role baca khusus. Hal ini lebih aman daripada memublikasikan port PostgreSQL atau memberikan credential admin kepada Grafana, tetapi trafik database pada lab ini masih tanpa TLS.
 
-![praktikum 12](assets/bab-7/praktikum-12.png)
+![praktikum 12](assets/bab-07/praktikum-12.png)
 
 ### 13. Memberi Izin dan Memvalidasi Konfigurasi
 
@@ -975,7 +975,7 @@ docker compose run --rm --no-deps \
   test rules /etc/prometheus/tests/rules.test.yml
 ```
 
-![praktikum 13](assets/bab-7/praktikum-13a.png)  
+![praktikum 13](assets/bab-07/praktikum-13a.png)  
 
 > Nama yang muncul: `Volume pmb-lab_prom-data` dan `pmb-lab-prometheus-run-...`. Stack Bab 7 seharusnya berproyek bab-7, bukan `pmb-lab`.
 >
@@ -993,7 +993,7 @@ docker compose run --rm --no-deps \
 >
 > Baris terakhir harus menampilkan name: bab-7. Cara paling bersih adalah membuka terminal WSL baru untuk Bab 7, karena variabel PMB lain (APP_DB_*, LOG_DB_*) juga ikut terbawa.
 >
-> ![praktikum 13](assets/bab-7/praktikum-13b.png)  
+> ![praktikum 13](assets/bab-07/praktikum-13b.png)  
 
 ### 14. Menjalankan Stack Monitoring
 
@@ -1012,15 +1012,15 @@ Antarmuka lokal:
 
 Masuk ke Grafana menggunakan nilai `GRAFANA_ADMIN_USER` dan `GRAFANA_ADMIN_PASSWORD` dari `.env`.
 
-![praktikum 14](assets/bab-7/praktikum-14a.png)  
+![praktikum 14](assets/bab-07/praktikum-14a.png)  
 
-![praktikum 14](assets/bab-7/praktikum-14b.png)  
+![praktikum 14](assets/bab-07/praktikum-14b.png)  
 
-![praktikum 14](assets/bab-7/praktikum-14c.png)  
+![praktikum 14](assets/bab-07/praktikum-14c.png)  
 
-![praktikum 14](assets/bab-7/praktikum-14d.png)  
+![praktikum 14](assets/bab-07/praktikum-14d.png)  
 
-![praktikum 14](assets/bab-7/praktikum-14e.png)  
+![praktikum 14](assets/bab-07/praktikum-14e.png)  
 
 ### 15. Query PromQL Dasar
 
@@ -1048,7 +1048,7 @@ topk(5, container:memory_working_set_bytes:sum)
 
 `rate()` digunakan pada counter CPU karena nilai counter mentah terus bertambah. Untuk dashboard dan alert yang relatif stabil, `rate()` lebih tepat daripada `irate()`, yang hanya menggunakan dua sampel terakhir dan lebih sensitif terhadap lonjakan.
 
-![praktikum 15](assets/bab-7/praktikum-15.png)
+![praktikum 15](assets/bab-07/praktikum-15.png)
 
 ### 16. Menguji Beban Container
 
@@ -1075,9 +1075,9 @@ docker compose --profile load stop load-generator
 docker compose --profile load rm -f load-generator
 ```
 
-![praktikum 16](assets/bab-7/praktikum-16a.png)  
+![praktikum 16](assets/bab-07/praktikum-16a.png)  
 
-![praktikum 16](assets/bab-7/praktikum-16b.png)  
+![praktikum 16](assets/bab-07/praktikum-16b.png)  
 
 ### 17. Negative Test Target Down
 
@@ -1103,9 +1103,9 @@ docker compose start node-exporter
 
 Dalam satu atau dua interval scrape, `up` harus kembali menjadi `1`. Alert akan kembali nonaktif setelah kondisi tidak lagi terpenuhi.
 
-![praktikum 17](assets/bab-7/praktikum-17a.png)  
+![praktikum 17](assets/bab-07/praktikum-17a.png)  
 
-![praktikum 17](assets/bab-7/praktikum-17b.png)  
+![praktikum 17](assets/bab-07/praktikum-17b.png)  
 
 ### 18. Integrasi Opsional Log Bab 6
 
@@ -1132,7 +1132,7 @@ LIMIT 200;
 
 Macro `$__timeFilter(time)` membuat query mengikuti rentang waktu Grafana. Untuk data besar, query harus tetap didukung indeks waktu dan pembatasan baris.
 
-![praktikum 18](assets/bab-7/praktikum-18.png)
+![praktikum 18](assets/bab-07/praktikum-18.png)
 
 ## Catatan Keamanan
 
@@ -1158,4 +1158,4 @@ docker compose --profile load down --volumes --remove-orphans
 
 Perintah kedua bersifat destruktif terhadap evidence. Ekspor data atau dashboard yang diperlukan sebelum menghapus volume.
 
-![praktikum 19](assets/bab-7/praktikum-19.png)
+![praktikum 19](assets/bab-07/praktikum-19.png)

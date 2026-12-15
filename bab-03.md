@@ -21,7 +21,7 @@ mkdir -p ~/docker-lab/bab-3/html
 cd ~/docker-lab/bab-3
 ```
 
-![arsitektur](assets/bab-3/arsitektur.png)
+![arsitektur](assets/bab-03/arsitektur.png)
 
 Struktur akhirnya:
 
@@ -119,7 +119,7 @@ Pemetaan port menggunakan:
 
 Konfigurasi tersebut membatasi akses Nginx hanya dari laptop lokal. Bentuk pada buku, `"8080:80"`, dapat membuka layanan pada seluruh interface jaringan host.
 
-![praktikum 1](assets/bab-3/praktikum-01.png)
+![praktikum 1](assets/bab-03/praktikum-01.png)
 
 ### 2. Membuat Aplikasi Flask
 
@@ -137,7 +137,7 @@ psycopg[binary]==3.2.9
 gunicorn==23.0.0
 ```
 
-![praktikum 2](assets/bab-3/praktikum-02a.png)
+![praktikum 2](assets/bab-03/praktikum-02a.png)
 
 Buat `app/app.py`:
 
@@ -200,7 +200,7 @@ def health():
         return jsonify(status="unhealthy"), 503
 ```
 
-![praktikum 2](assets/bab-3/praktikum-02b.png)
+![praktikum 2](assets/bab-03/praktikum-02b.png)
 
 ### 3. Membuat Dockerfile Aplikasi
 
@@ -232,7 +232,7 @@ CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "app:app"]
 
 `USER appuser` memastikan aplikasi tidak berjalan sebagai root.
 
-![praktikum 3](assets/bab-3/praktikum-03.png)
+![praktikum 3](assets/bab-03/praktikum-03.png)
 
 ### 4. Membuat Konfigurasi Nginx
 
@@ -274,7 +274,7 @@ server {
 
 Nama `app` pada `server app:5000` berasal dari nama service Compose. Docker menyediakan resolusi DNS internal sehingga alamat IP container tidak perlu ditulis manual.
 
-![praktikum 4](assets/bab-3/praktikum-04.png)
+![praktikum 4](assets/bab-03/praktikum-04.png)
 
 ### 5. Membuat Halaman Statis Opsional
 
@@ -304,7 +304,7 @@ File tersebut dapat diakses melalui:
 http://localhost:8080/static.html
 ```
 
-![praktikum 5](assets/bab-3/praktikum-05.png)
+![praktikum 5](assets/bab-03/praktikum-05.png)
 
 ### 6. Memvalidasi Compose
 
@@ -327,7 +327,7 @@ biasanya penyebabnya adalah:
 * tanda titik dua hilang;
 * isi konfigurasi ditempatkan pada level yang salah.
 
-![praktikum 6](assets/bab-3/praktikum-06a.png)
+![praktikum 6](assets/bab-03/praktikum-06a.png)
 
 Periksa juga service yang akan dibuat:
 
@@ -343,7 +343,7 @@ app
 db
 ```
 
-![praktikum 6](assets/bab-3/praktikum-06b.png)
+![praktikum 6](assets/bab-03/praktikum-06b.png)
 
 ### 7. Menjalankan Stack
 
@@ -368,7 +368,7 @@ bab-3-db-1    db        Up (healthy)
 
 Nama container dapat berbeda karena Compose menambahkan nama project.
 
-![praktikum 7](assets/bab-3/praktikum-07.png)
+![praktikum 7](assets/bab-03/praktikum-07.png)
 
 ### 8. Menguji Aplikasi
 
@@ -398,13 +398,13 @@ Uji halaman statis:
 curl http://localhost:8080/static.html
 ```
 
-![praktikum 8](assets/bab-3/praktikum-08a.png)
+![praktikum 8](assets/bab-03/praktikum-08a.png)
 
-![praktikum 8](assets/bab-3/praktikum-08b.png)
+![praktikum 8](assets/bab-03/praktikum-08b.png)
 
-![praktikum 8](assets/bab-3/praktikum-08c.png)
+![praktikum 8](assets/bab-03/praktikum-08c.png)
 
-![praktikum 8](assets/bab-3/praktikum-08d.png)
+![praktikum 8](assets/bab-03/praktikum-08d.png)
 
 ### 9. Memeriksa Log
 
@@ -412,7 +412,7 @@ curl http://localhost:8080/static.html
 docker compose logs --tail 100
 ```
 
-![praktikum 9](assets/bab-3/praktikum-09a.png)
+![praktikum 9](assets/bab-03/praktikum-09a.png)
 
 Untuk mengikuti log secara real-time:
 
@@ -420,7 +420,7 @@ Untuk mengikuti log secara real-time:
 docker compose logs -f
 ```
 
-![praktikum 9](assets/bab-3/praktikum-09b.png)
+![praktikum 9](assets/bab-03/praktikum-09b.png)
 
 > Perintah `docker compose logs -f` tidak akan berhenti sendiri dan harus dihentikan secara manual menggunakan `Ctrl + C`.
 
@@ -432,7 +432,7 @@ docker compose logs db
 docker compose logs web
 ```
 
-![praktikum 9](assets/bab-3/praktikum-09c.png)
+![praktikum 9](assets/bab-03/praktikum-09c.png)
 
 ### 10. Menghentikan Lingkungan
 
@@ -450,4 +450,4 @@ docker compose down -v
 
 Perintah kedua bersifat destruktif karena data pada `pg-data` akan dihapus.
 
-![praktikum 10](assets/bab-3/praktikum-10.png)
+![praktikum 10](assets/bab-03/praktikum-10.png)

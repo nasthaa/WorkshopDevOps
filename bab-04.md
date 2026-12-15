@@ -19,7 +19,7 @@ mkdir -p ~/docker-lab/bab-4/{apache/sites,nginx/conf,certs,logs/nginx,app}
 cd ~/docker-lab/bab-4
 ```
 
-![arsitektur](assets/bab-4/arsitektur.png)
+![arsitektur](assets/bab-04/arsitektur.png)
 
 Struktur file:
 
@@ -50,7 +50,7 @@ chmod 600 certs/lab.key
 chmod 644 certs/lab.crt
 ```
 
-![praktikum 1](assets/bab-4/praktikum-01.png)
+![praktikum 1](assets/bab-04/praktikum-01.png)
 
 ### 2. File `compose.yaml`
 
@@ -105,7 +105,7 @@ networks:
     driver: bridge
 ```
 
-![praktikum 2](assets/bab-4/praktikum-02.png)
+![praktikum 2](assets/bab-04/praktikum-02.png)
 
 ### 3. File `nginx/conf/default.conf`
 
@@ -158,7 +158,7 @@ server {
 }
 ```
 
-![praktikum 3](assets/bab-4/praktikum-03.png)
+![praktikum 3](assets/bab-04/praktikum-03.png)
 
 ## 4. File `apache/sites/index.html`
 
@@ -181,7 +181,7 @@ nano apache/sites/index.html
 </html>
 ```
 
-![praktikum 4](assets/bab-4/praktikum-04.png)
+![praktikum 4](assets/bab-04/praktikum-04.png)
 
 ### 5. File `app/requirements.txt`
 
@@ -194,7 +194,7 @@ Flask==3.1.2
 gunicorn==23.0.0
 ```
 
-![praktikum 5](assets/bab-4/praktikum-05.png)
+![praktikum 5](assets/bab-04/praktikum-05.png)
 
 ### 6. File `app/app.py`
 
@@ -223,7 +223,7 @@ def health():
     return jsonify(status="healthy"), 200
 ```
 
-![praktikum 6](assets/bab-4/praktikum-06.png)
+![praktikum 6](assets/bab-04/praktikum-06.png)
 
 ### 7. File `app/Dockerfile`
 
@@ -249,7 +249,7 @@ EXPOSE 5000
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "app:app"]
 ```
 
-![praktikum 7](assets/bab-4/praktikum-07.png)
+![praktikum 7](assets/bab-04/praktikum-07.png)
 
 ### 8. Validasi
 
@@ -268,9 +268,9 @@ apache-web
 flask-app
 ```
 
-![praktikum 8](assets/bab-4/praktikum-08a.png)
+![praktikum 8](assets/bab-04/praktikum-08a.png)
 
-![praktikum 8](assets/bab-4/praktikum-08b.png)
+![praktikum 8](assets/bab-04/praktikum-08b.png)
 
 ### 9. Build dan Menjalankan Stack
 
@@ -280,7 +280,7 @@ docker compose ps
 docker compose logs --tail 100
 ```
 
-![praktikum 9](assets/bab-4/praktikum-09.png)
+![praktikum 9](assets/bab-04/praktikum-09.png)
 
 ### 10. Pengujian Cepat
 
@@ -306,15 +306,15 @@ openssl s_client \
 
 `curl -k` hanya digunakan untuk sertifikat self-signed laboratorium.
 
-![praktikum 10](assets/bab-4/praktikum-10a.png)
+![praktikum 10](assets/bab-04/praktikum-10a.png)
 
-![praktikum 10](assets/bab-4/praktikum-10b.png)
+![praktikum 10](assets/bab-04/praktikum-10b.png)
 
-![praktikum 10](assets/bab-4/praktikum-10c.png)
+![praktikum 10](assets/bab-04/praktikum-10c.png)
 
-![praktikum 10](assets/bab-4/praktikum-10d.png)
+![praktikum 10](assets/bab-04/praktikum-10d.png)
 
-![praktikum 10](assets/bab-4/praktikum-10e.png)
+![praktikum 10](assets/bab-04/praktikum-10e.png)
 
 ### 11. Pemeriksaan Isolasi
 
@@ -327,9 +327,9 @@ docker compose exec proxy wget -qO- http://flask-app:5000/health
 
 Hanya `proxy` yang boleh memiliki published port.
 
-![praktikum 11](assets/bab-4/praktikum-11a.png)
+![praktikum 11](assets/bab-04/praktikum-11a.png)
 
-![praktikum 11](assets/bab-4/praktikum-11b.png)
+![praktikum 11](assets/bab-04/praktikum-11b.png)
 
 ### 12. Log
 
@@ -341,7 +341,7 @@ tail -n 20 logs/nginx/access.log
 tail -n 20 logs/nginx/error.log
 ```
 
-![praktikum 12](assets/bab-4/praktikum-12.png)
+![praktikum 12](assets/bab-04/praktikum-12.png)
 
 ### 13. Cleanup
 
@@ -356,26 +356,26 @@ Hapus image lokal hasil build bila diperlukan:
 docker compose down --rmi local
 ```
 
-![praktikum 13](assets/bab-4/praktikum-13.png)
+![praktikum 13](assets/bab-04/praktikum-13.png)
 
 ## Checklist PASS
 
 - [x] `docker compose config` tidak menghasilkan galat.  
-![checklist 1](assets/bab-4/checklist-01.png)
+![checklist 1](assets/bab-04/checklist-01.png)
 > - Konfigurasi tampil lengkap, tiga service terdeteksi
 - [x] `flask-app` berstatus `healthy`.  
-![checklist 2](assets/bab-4/checklist-02.png)
+![checklist 2](assets/bab-04/checklist-02.png)
 - [x] HTTP port 8080 menghasilkan redirect 301.  
-![checklist 3](assets/bab-4/checklist-03.png)
+![checklist 3](assets/bab-04/checklist-03.png)
 - [x] HTTPS port 8443 menampilkan halaman Apache.  
-![checklist 4](assets/bab-4/checklist-04.png)
-![checklist 4](assets/bab-4/praktikum-10c.png)
+![checklist 4](assets/bab-04/checklist-04.png)
+![checklist 4](assets/bab-04/praktikum-10c.png)
 - [x] `/api/` menghasilkan JSON Flask.  
-![checklist 5](assets/bab-4/checklist-05.png)
+![checklist 5](assets/bab-04/checklist-05.png)
 - [x] TLS 1.2 atau TLS 1.3 berhasil dinegosiasikan.  
-![checklist 6](assets/bab-4/checklist-06.png)
+![checklist 6](assets/bab-04/checklist-06.png)
 - [x] Apache dan Flask tidak memiliki published port.  
-![checklist 7](assets/bab-4/checklist-07.png)
+![checklist 7](assets/bab-04/checklist-07.png)
 - [x] Request tercatat pada access log Nginx.  
-![checklist 8](assets/bab-4/checklist-08.png)
+![checklist 8](assets/bab-04/checklist-08.png)
 > - access.log berisi `GET /`, `/api/`, `/api/health`, dan `HEAD /` (301)

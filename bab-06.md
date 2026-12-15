@@ -43,7 +43,7 @@ mkdir -p ~/docker-lab/bab-6/{init,fluent-bit,queries,scripts}
 cd ~/docker-lab/bab-6
 ```
 
-![arsitektur](assets/bab-6/arsitektur.png)
+![arsitektur](assets/bab-06/arsitektur.png)
 
 Struktur yang akan dibuat:
 
@@ -90,9 +90,9 @@ chmod 600 .env
 
 Nilai tersebut hanya untuk laptop laboratorium. File `.env` bukan secret manager dan tidak boleh digunakan sebagai pola penyimpanan secret di lingkungan produksi.
 
-![praktikum 1](assets/bab-6/praktikum-01a.png)
+![praktikum 1](assets/bab-06/praktikum-01a.png)
 
-![praktikum 1](assets/bab-6/praktikum-01b.png)
+![praktikum 1](assets/bab-06/praktikum-01b.png)
 
 ### 2. File `.gitignore`
 
@@ -108,7 +108,7 @@ reports/
 
 Volume PostgreSQL dan buffer Fluent Bit dikelola Docker sehingga tidak perlu dimasukkan ke repository.
 
-![praktikum 2](assets/bab-6/praktikum-02.png)
+![praktikum 2](assets/bab-06/praktikum-02.png)
 
 ### 3. File `compose.yaml`
 
@@ -237,7 +237,7 @@ networks:
 
 `fluentd-async: "true"` membuat Docker mencoba tersambung di latar belakang sehingga kegagalan collector tidak langsung menggagalkan startup container. Buffer driver Docker tetap terbatas dan berbeda dari buffer filesystem Fluent Bit; keduanya tidak menjamin kehilangan data mustahil terjadi.
 
-![praktikum 3](assets/bab-6/praktikum-03.png)
+![praktikum 3](assets/bab-06/praktikum-03.png)
 
 ### 4. File `init/01-init-logging.sh`
 
@@ -322,7 +322,7 @@ SQL
 
 Hak `CREATE` pada schema diperlukan karena plugin PostgreSQL dapat melakukan bootstrap tabel. Untuk produksi, proses bootstrap sebaiknya dipisahkan dari akun ingest; setelah schema stabil, evaluasi pencabutan hak DDL dan uji kembali kompatibilitas plugin.
 
-![praktikum 4](assets/bab-6/praktikum-04.png)
+![praktikum 4](assets/bab-06/praktikum-04.png)
 
 ### 5. File `fluent-bit/fluent-bit.conf`
 
@@ -370,7 +370,7 @@ Hak `CREATE` pada schema diperlukan karena plugin PostgreSQL dapat melakukan boo
 
 Keluaran `stdout` merupakan jalur observasi tambahan untuk praktikum. Pada sistem sibuk, keluaran ini dapat menambah volume log internal dan sebaiknya disesuaikan dengan kebutuhan.
 
-![praktikum 5](assets/bab-6/praktikum-05.png)
+![praktikum 5](assets/bab-06/praktikum-05.png)
 
 ### 6. File `queries/analysis.sql`
 
@@ -433,7 +433,7 @@ LIMIT 10;
 
 Pesan aplikasi berbentuk JSON masih disimpan sebagai string pada `data.log`, sedangkan metadata Docker berada pada objek `data`. Praktikum lanjutan dapat menambahkan parser Fluent Bit agar isi `data.log` diangkat menjadi field terstruktur tersendiri.
 
-![praktikum 6](assets/bab-6/praktikum-06.png)
+![praktikum 6](assets/bab-06/praktikum-06.png)
 
 ### 7.File `scripts/generate-logs.sh`
 
@@ -475,7 +475,7 @@ echo "[PASS] Tiga generator telah dijalankan. Tunggu sekitar 25 detik."
 echo "[INFO] Pantau dengan: docker compose ps"
 ```
 
-![praktikum 7](assets/bab-6/praktikum-07.png)
+![praktikum 7](assets/bab-06/praktikum-07.png)
 
 ### 8. File `scripts/test-buffering.sh`
 
@@ -554,7 +554,7 @@ exit 1
 
 Pengujian ini membuktikan pemulihan pada skala lab, bukan jaminan *exactly-once*. Retry dapat menghasilkan duplikasi, sedangkan buffer penuh, disk gagal, atau proses dihentikan secara paksa tetap dapat menyebabkan kehilangan event.
 
-![praktikum 8](assets/bab-6/praktikum-08.png)
+![praktikum 8](assets/bab-06/praktikum-08.png)
 
 ### 9. Memberi Izin Eksekusi dan Memvalidasi Berkas
 
@@ -568,7 +568,7 @@ bash -n scripts/test-buffering.sh
 docker compose config --quiet
 ```
 
-![praktikum 9](assets/bab-6/praktikum-09a.png)
+![praktikum 9](assets/bab-06/praktikum-09a.png)
 
 Validasi konfigurasi Fluent Bit tanpa menjalankan seluruh stack:
 
@@ -578,7 +578,7 @@ docker compose run --rm --no-deps fluent-bit \
   --config=/fluent-bit/etc/fluent-bit.conf
 ```
 
-![praktikum 9](assets/bab-6/praktikum-09b.png)
+![praktikum 9](assets/bab-06/praktikum-09b.png)
 
 Jika versi image tidak mengenali `--dry-run`, validasi dilakukan dengan menjalankan service dan memeriksa log startup:
 
@@ -597,7 +597,7 @@ docker compose ps --all
 
 Status `Exited (0)` pada ketiga generator setelah sekitar 20 detik merupakan hasil normal karena proses generator telah selesai. Service PostgreSQL dan Fluent Bit harus tetap `Up`.
 
-![praktikum 10](assets/bab-6/praktikum-10.png)
+![praktikum 10](assets/bab-06/praktikum-10.png)
 
 ### 11. Memeriksa Monitoring Fluent Bit
 
@@ -608,7 +608,7 @@ curl -fsS http://127.0.0.1:2020/api/v1/metrics
 
 Endpoint monitoring hanya diikat ke `127.0.0.1`. Jangan membuka endpoint internal ini ke jaringan publik tanpa autentikasi, pembatasan jaringan, dan kebijakan akses yang sesuai.
 
-![praktikum 11](assets/bab-6/praktikum-11.png)
+![praktikum 11](assets/bab-06/praktikum-11.png)
 
 ### 12. Memverifikasi Record PostgreSQL
 
@@ -625,7 +625,7 @@ docker compose exec -T postgres-db \
   < queries/analysis.sql
 ```
 
-![praktikum 12](assets/bab-6/praktikum-12a.png)
+![praktikum 12](assets/bab-06/praktikum-12a.png)
 
 Pemeriksaan ringkas terhadap view:
 
@@ -637,7 +637,7 @@ docker compose exec -T postgres-db \
   --command 'TABLE logs.recent_logs;'
 ```
 
-![praktikum 12](assets/bab-6/praktikum-12b.png)
+![praktikum 12](assets/bab-06/praktikum-12b.png)
 
 Contoh evidence yang diharapkan—jumlah aktual dapat berbeda akibat waktu startup dan retry:
 
@@ -659,7 +659,7 @@ Pastikan pipeline normal telah menghasilkan record, kemudian jalankan:
 ./scripts/test-buffering.sh
 ```
 
-![praktikum 13](assets/bab-6/praktikum-13a.png)
+![praktikum 13](assets/bab-06/praktikum-13a.png)
 
 Selama PostgreSQL berhenti, perhatikan retry Fluent Bit dan kondisi buffer:
 
@@ -670,9 +670,9 @@ docker compose volume ls
 
 Kriteria utama bukan bahwa tidak ada pesan galat, melainkan bahwa kegagalan output terlihat, service collector tetap berjalan, dan jumlah record bertambah setelah PostgreSQL pulih.
 
-![praktikum 13](assets/bab-6/praktikum-13b.png)
+![praktikum 13](assets/bab-06/praktikum-13b.png)
 
-![praktikum 13](assets/bab-6/praktikum-13c.png)
+![praktikum 13](assets/bab-06/praktikum-13c.png)
 
 ## Tabel Verifikasi PASS/FAIL
 
@@ -697,13 +697,13 @@ docker compose exec -T postgres-db \
   --command 'SELECT pg_typeof(data), count(*) FROM logs.fluentbit GROUP BY pg_typeof(data);'
 ```
 
-![verifikasi](assets/bab-6/verifikasi-01020308.jpg)
+![verifikasi](assets/bab-06/verifikasi-01020308.jpg)
 
-![verifikasi](assets/bab-6/verifikasi-040506.jpg)
+![verifikasi](assets/bab-06/verifikasi-040506.jpg)
 
-![verifikasi](assets/bab-6/verifikasi-07a.png)
+![verifikasi](assets/bab-06/verifikasi-07a.png)
 
-![verifikasi](assets/bab-6/verifikasi-07b.png)
+![verifikasi](assets/bab-06/verifikasi-07b.png)
 
 > Bukti nomor 7 sudah lengkap dan persis seperti yang diharapkan. Metrics dan log saling cocok:
 > - Input: forward.0 menerima 60 record.
@@ -734,16 +734,16 @@ docker compose down --volumes --remove-orphans
 
 Perintah kedua bersifat destruktif terhadap data praktikum. Gunakan hanya setelah evidence yang diperlukan telah disimpan.
 
-![praktikum 14](assets/bab-6/praktikum-14.png)
+![praktikum 14](assets/bab-06/praktikum-14.png)
 
 ## Latihan Mandiri
 
 1. Tambahkan field `request_id` pada generator dan susun query untuk menelusuri satu transaksi lintas service.
-> ![latihan 1](assets/bab-6/latihan-01.png)
+> ![latihan 1](assets/bab-06/latihan-01.png)
 2. Modifikasi pipeline agar isi JSON pada `data.log` diparse menjadi field terstruktur. Tulis pengujian negatif untuk log yang bukan JSON valid.
-> ![latihan 2](assets/bab-6/latihan-02.png)
+> ![latihan 2](assets/bab-06/latihan-02.png)
 3. Sisipkan nilai canary yang menyerupai token sintetis, lalu rancang filter redaction dan buktikan nilai tersebut tidak mencapai PostgreSQL.
-> ![latihan 3](assets/bab-6/latihan-03.png)
+> ![latihan 3](assets/bab-06/latihan-03.png)
 4. Bandingkan jumlah event yang dihasilkan, diterima input Fluent Bit, dan tersimpan di PostgreSQL. Jelaskan setiap selisih berdasarkan evidence.
 > | Tahap	| Jumlah	| Evidence |
 > |---:|---|---|

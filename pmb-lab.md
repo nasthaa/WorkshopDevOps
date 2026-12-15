@@ -1,4 +1,4 @@
-<a id="pmb-devsecops-lab"></a>
+<a id="pmb-lab"></a>
 
 # PMB DevSecOps: Aplikasi PMB dengan Centralized Logging dan Investigasi Insiden
 
@@ -102,7 +102,7 @@ docker run --rm hello-world
 
 <!-- Pada Docker Desktop, buka **Settings → Resources → WSL Integration**, lalu aktifkan integrasi untuk distribusi yang dipakai. Jika Docker Engine dipasang langsung di dalam WSL, pastikan daemon aktif dengan `sudo service docker start` dan akun berada pada grup `docker`. -->
 
-![praktikum 1](assets/pmb-devsecops-lab/praktikum-01.png)
+![praktikum 1](assets/pmb-lab/praktikum-01.png)
 
 ### 2. Memindahkan Paket dari Windows ke Filesystem WSL
 
@@ -122,7 +122,7 @@ pwd
 
 Hasil `pwd` harus diawali `/home/<nama-pengguna>/`, bukan `/mnt/c/`. Folder tersebut juga dapat dibuka dari Windows Explorer melalui `\\wsl$\<nama-distribusi>\home\<nama-pengguna>\docker-lab`, atau dengan `explorer.exe .` dari dalam folder proyek.
 
-![praktikum 2](assets/pmb-devsecops-lab/praktikum-02.png)
+![praktikum 2](assets/pmb-lab/praktikum-02.png)
 
 ### 3. Memeriksa Integritas Paket dan Struktur Proyek
 
@@ -135,7 +135,7 @@ ls -l scripts/
 
 Seluruh baris pada `sha256sum` harus berakhir `OK`, dan skrip pada `scripts/` harus menampilkan bit `x` (misalnya `-rwxr-xr-x`).
 
-![praktikum 3](assets/pmb-devsecops-lab/praktikum-03.png)
+![praktikum 3](assets/pmb-lab/praktikum-03.png)
 
 ### 4. Membuat `.env` dengan `setup.sh`
 
@@ -155,7 +155,7 @@ Keluaran yang diharapkan mencakup:
 
 Berkas `.env` harus berizin `-rw-------`. Jangan memasukkan `.env` ke repository atau laporan. Jika `.env` sudah ada, `setup.sh` mempertahankannya. Jangan menghapus `.env` selagi volume database masih ada, karena password baru tidak akan cocok dengan password yang sudah tersimpan di volume (lihat Troubleshooting).
 
-![praktikum 4](assets/pmb-devsecops-lab/praktikum-04.png)
+![praktikum 4](assets/pmb-lab/praktikum-04.png)
 
 ### 5. Validasi Statis dengan `validate.sh`
 
@@ -175,7 +175,7 @@ OK
 [PASS] Validasi statis selesai.
 ```
 
-![praktikum 5](assets/pmb-devsecops-lab/praktikum-05.png)
+![praktikum 5](assets/pmb-lab/praktikum-05.png)
 
 ### 6. Membangun dan Menjalankan Stack
 
@@ -190,7 +190,7 @@ Build pertama mengunduh image `python:3.12-slim`, `postgres:16-alpine`, dan `flu
 
 Pintasan setara: `make up`.
 
-![praktikum 6](assets/pmb-devsecops-lab/praktikum-06.png)
+![praktikum 6](assets/pmb-lab/praktikum-06.png)
 
 ### 7. Memeriksa Kesehatan Service dan Membuka Portal
 
@@ -208,9 +208,9 @@ Password : StudentLab!2026
 
 Jika `curl` ditolak padahal container berstatus `Up`, lihat baris **curl ke port 8080 atau 2020 ditolak** pada Troubleshooting.
 
-![praktikum 7](assets/pmb-devsecops-lab/praktikum-07a.png)  
+![praktikum 7](assets/pmb-lab/praktikum-07a.png)  
 
-![praktikum 7](assets/pmb-devsecops-lab/praktikum-07b.png)  
+![praktikum 7](assets/pmb-lab/praktikum-07b.png)  
 
 ### 8. Skenario 1: Alur Normal
 
@@ -236,11 +236,11 @@ Skrip ini sudah mengirim satu pendaftaran atas nama `Mahasiswa NORMAL` (email be
  
 Alternatif manual: jalankan `./scripts/set-incident.sh none`, login di browser, isi data sintetis, kirim formulir, lalu buka halaman **Status** sampai berubah menjadi `VERIFIED`.
 
-![praktikum 8](assets/pmb-devsecops-lab/praktikum-08a.png)  
+![praktikum 8](assets/pmb-lab/praktikum-08a.png)  
 
-![praktikum 8](assets/pmb-devsecops-lab/praktikum-08b.png)  
+![praktikum 8](assets/pmb-lab/praktikum-08b.png)  
 
-![praktikum 8](assets/pmb-devsecops-lab/praktikum-08b.png)  
+![praktikum 8](assets/pmb-lab/praktikum-08b.png)  
 
 ### 9. Skenario 2: Timeout Dependency
 
@@ -274,15 +274,15 @@ Skrip ini membiarkan sistem tetap pada mode `timeout`, sehingga pendaftaran manu
 
 Pendaftaran yang sudah `FAILED` sengaja tidak diproses ulang secara otomatis, sehingga transaksi baru diperlukan untuk membuktikan recovery.
 
-![praktikum 9](assets/pmb-devsecops-lab/praktikum-09a.png)  
+![praktikum 9](assets/pmb-lab/praktikum-09a.png)  
 
-![praktikum 9](assets/pmb-devsecops-lab/praktikum-09b.png)  
+![praktikum 9](assets/pmb-lab/praktikum-09b.png)  
 
-![praktikum 9](assets/pmb-devsecops-lab/praktikum-09c.png)  
+![praktikum 9](assets/pmb-lab/praktikum-09c.png)  
 
-![praktikum 9](assets/pmb-devsecops-lab/praktikum-09d.png)  
+![praktikum 9](assets/pmb-lab/praktikum-09d.png)  
 
-![praktikum 9](assets/pmb-devsecops-lab/praktikum-09e.png)  
+![praktikum 9](assets/pmb-lab/praktikum-09e.png)  
 
 ### 10. Menelusuri Request ID dengan SQL
 
@@ -316,7 +316,7 @@ docker compose exec -T log-db \
 
 Pada keluaran query nomor 4, kronologi untuk request ID insiden harus memuat `verification_started`, tiga `verification_retry`, dan `dependency_timeout`. Mengubah `incident-analysis.sql` membuat checksum berkas tersebut berbeda dari `MANIFEST.sha256`; ini wajar dan perlu dicatat pada laporan.
 
-![praktikum 10](assets/pmb-devsecops-lab/praktikum-10.png)
+![praktikum 10](assets/pmb-lab/praktikum-10.png)
 
 ### 11. Memeriksa Log Terpusat dan Metrics Fluent Bit
 
@@ -343,7 +343,7 @@ docker compose exec -T log-db \
   -c 'TABLE logs.recent_logs;'
 ```
 
-![praktikum 11](assets/pmb-devsecops-lab/praktikum-11.png)
+![praktikum 11](assets/pmb-lab/praktikum-11.png)
 
 ### 12. Menguji Buffering dan Pemulihan `log-db`
 
@@ -374,11 +374,11 @@ Transaksi tetap berhasil meskipun `log-db` mati, karena portal hanya bergantung 
 
 Pengujian ini membuktikan pemulihan pada skala lab, bukan jaminan *exactly-once*. Retry dapat menghasilkan duplikasi, sedangkan buffer penuh, batas retry yang habis, disk gagal, atau penghapusan volume tetap dapat menyebabkan kehilangan event. Periksa `dropped_records` pada `curl -fsS http://127.0.0.1:2020/api/v1/metrics` untuk melihat apakah ada chunk yang dibuang.
 
-![praktikum 12](assets/pmb-devsecops-lab/praktikum-12a.png)  
+![praktikum 12](assets/pmb-lab/praktikum-12a.png)  
 
-![praktikum 12](assets/pmb-devsecops-lab/praktikum-12b.png)  
+![praktikum 12](assets/pmb-lab/praktikum-12b.png)  
 
-![praktikum 12](assets/pmb-devsecops-lab/praktikum-12c.png)  
+![praktikum 12](assets/pmb-lab/praktikum-12c.png)  
 
 ### 13. Menjalankan Unit Test dan Verifikasi Secret
 
@@ -403,7 +403,7 @@ Skrip memeriksa kesehatan Fluent Bit dan portal, jumlah transaksi dan log (masin
 
 Jika muncul `[FAIL] Belum ada transaksi`, jalankan `./scripts/demo-normal.sh` dan `./scripts/demo-incident.sh` terlebih dahulu.
 
-![praktikum 13](assets/pmb-devsecops-lab/praktikum-13.png)
+![praktikum 13](assets/pmb-lab/praktikum-13.png)
 
 ### 14. Mengumpulkan Evidence
 
@@ -414,7 +414,7 @@ ls -l reports/
 
 Artefak dibuat pada `reports/`: `compose-ps.txt` (status container), `fluent-bit-metrics.json` (metrik internal), `registration-status.txt` (status transaksi tanpa nama dan email), `incident-analysis.txt` (hasil query investigasi), dan `config-sha256.txt` (checksum konfigurasi). File `.env` tidak disertakan. Untuk mengambil hasilnya di Windows, jalankan `explorer.exe reports`.
 
-![praktikum 14](assets/pmb-devsecops-lab/praktikum-14.png)
+![praktikum 14](assets/pmb-lab/praktikum-14.png)
 
 ### 15. Cleanup
 
@@ -432,4 +432,4 @@ docker compose down --volumes --remove-orphans
 
 Perintah kedua bersifat destruktif terhadap data praktikum. Gunakan hanya setelah evidence yang diperlukan telah disimpan. Pintasan: `make down` dan `make clean`.
 
-![praktikum 15](assets/pmb-devsecops-lab/praktikum-15.png)
+![praktikum 15](assets/pmb-lab/praktikum-15.png)
