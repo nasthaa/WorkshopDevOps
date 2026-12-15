@@ -3,9 +3,9 @@
 # Bab 1: Fondasi Teoretis dan Kerangka Kerja DevSecOps  
 
 <div>
-    <table>
-        <tr>
-            <td align="center" width="160">
+    <table style="border: none !important;">
+        <tr style="border: none !important;">
+            <td align="center">
                 <img src="assets/logo-pens.png" width="120">
             </td>
             <td width="80">
