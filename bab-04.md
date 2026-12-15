@@ -360,22 +360,22 @@ docker compose down --rmi local
 
 ## Checklist PASS
 
-- [x] `docker compose config` tidak menghasilkan galat.
+- [x] `docker compose config` tidak menghasilkan galat.  
 ![checklist 1](assets/bab-4/checklist-01.png)
 > - Konfigurasi tampil lengkap, tiga service terdeteksi
-- [x] `flask-app` berstatus `healthy`.
+- [x] `flask-app` berstatus `healthy`.  
 ![checklist 2](assets/bab-4/checklist-02.png)
 - [x] HTTP port 8080 menghasilkan redirect 301.
 ![checklist 3](assets/bab-4/checklist-03.png)
-- [x] HTTPS port 8443 menampilkan halaman Apache.
+- [x] HTTPS port 8443 menampilkan halaman Apache.  
 ![checklist 4](assets/bab-4/checklist-04.png)
 ![checklist 4](assets/bab-4/praktikum-10c.png)
-- [x] `/api/` menghasilkan JSON Flask.
+- [x] `/api/` menghasilkan JSON Flask.  
 ![checklist 5](assets/bab-4/checklist-05.png)
-- [x] TLS 1.2 atau TLS 1.3 berhasil dinegosiasikan.
+- [x] TLS 1.2 atau TLS 1.3 berhasil dinegosiasikan.  
 ![checklist 6](assets/bab-4/checklist-06.png)
-- [x] Apache dan Flask tidak memiliki published port.
+- [x] Apache dan Flask tidak memiliki published port.  
 ![checklist 7](assets/bab-4/checklist-07.png)
-- [x] Request tercatat pada access log Nginx.
+- [x] Request tercatat pada access log Nginx.  
 ![checklist 8](assets/bab-4/checklist-08.png)
 > - access.log berisi `GET /`, `/api/`, `/api/health`, dan `HEAD /` (301)
