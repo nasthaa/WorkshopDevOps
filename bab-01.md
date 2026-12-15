@@ -5,7 +5,7 @@
 <div>
     <table>
         <tr>
-            <td align="center" width="120">
+            <td align="center" width="160">
                 <img src="assets/logo-pens.png" width="120">
             </td>
             <td width="80">
@@ -13,7 +13,7 @@
                 Kelas <br><br>
                 NRP
             </td>
-            <td width="200">
+            <td>
                 : Nur Aini Agusthina <br><br>
                 : 3 S.Tr. Teknik Informatika B <br><br>
                 : 3124600050
