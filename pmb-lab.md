@@ -1,6 +1,6 @@
 <a id="pmb-lab"></a>
 
-# PMB DevSecOps: Aplikasi PMB dengan Centralized Logging dan Investigasi Insiden
+# PMB Lab: Aplikasi PMB dengan Centralized Logging dan Investigasi Insiden
 
 ## Arsitektur Laboratorium dan Prasyarat Lingkungan
 
