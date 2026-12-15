@@ -2,6 +2,28 @@
 
 # PMB Lab: Aplikasi PMB dengan Centralized Logging dan Investigasi Insiden
 
+<div>
+    <table>
+        <tr>
+            <td align="center" width="120">
+                <img src="assets/logo-pens.png" width="120">
+            </td>
+            <td width="80">
+                Nama <br><br>
+                Kelas <br><br>
+                NRP
+            </td>
+            <td width="200">
+                : Nur Aini Agusthina <br><br>
+                : 3 S.Tr. Teknik Informatika B <br><br>
+                : 3124600050
+            </td>
+        </tr>
+    </table>
+
+**Dosen Pengampu:** Dr. Ferry Astika Saputra, S.T., M.Sc.
+</div>
+
 ## Arsitektur Laboratorium dan Prasyarat Lingkungan
 
 ```mermaid

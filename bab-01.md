@@ -1,6 +1,28 @@
 <a id="bab-01"></a>
 
-# Bab 1: Fondasi Teoretis dan Kerangka Kerja DevSecOps
+# Bab 1: Fondasi Teoretis dan Kerangka Kerja DevSecOps  
+
+<div>
+    <table>
+        <tr>
+            <td align="center" width="120">
+                <img src="assets/logo-pens.png" width="120">
+            </td>
+            <td width="80">
+                Nama <br><br>
+                Kelas <br><br>
+                NRP
+            </td>
+            <td width="200">
+                : Nur Aini Agusthina <br><br>
+                : 3 S.Tr. Teknik Informatika B <br><br>
+                : 3124600050
+            </td>
+        </tr>
+    </table>
+
+**Dosen Pengampu:** Dr. Ferry Astika Saputra, S.T., M.Sc.
+</div>
 
 Topik utama: evolusi DevOps menuju DevSecOps, tanggung jawab bersama, shift-left dan shift-right, manajemen risiko, secure software development framework, software supply chain, security gate, bukti jaminan, serta pengukuran kematangan.
 

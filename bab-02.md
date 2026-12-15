@@ -2,6 +2,28 @@
 
 # Bab 2: Konsep Container dan Instalasi Docker
 
+<div>
+    <table>
+        <tr>
+            <td align="center" width="120">
+                <img src="assets/logo-pens.png" width="120">
+            </td>
+            <td width="80">
+                Nama <br><br>
+                Kelas <br><br>
+                NRP
+            </td>
+            <td width="200">
+                : Nur Aini Agusthina <br><br>
+                : 3 S.Tr. Teknik Informatika B <br><br>
+                : 3124600050
+            </td>
+        </tr>
+    </table>
+
+**Dosen Pengampu:** Dr. Ferry Astika Saputra, S.T., M.Sc.
+</div>
+
 Topik utama: containerization, Docker Engine, Docker CLI, Docker Desktop, Dockerfile, image layer.
 
 ## Tujuan Pembelajaran dan Kompetensi Utama
