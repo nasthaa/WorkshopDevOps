@@ -3,24 +3,24 @@
 # Bab 1: Fondasi Teoretis dan Kerangka Kerja DevSecOps  
 
 <div>
-    <table style="border: none !important;">
-        <tr style="border: none !important;">
-            <td align="center">
-                <img src="assets/logo-pens.png" width="120">
-            </td>
-            <td width="80">
-                Nama <br><br>
-                Kelas <br><br>
-                NRP
-            </td>
-            <td>
-                : Nur Aini Agusthina <br><br>
-                : 3 S.Tr. Teknik Informatika B <br><br>
-                : 3124600050
-            </td>
+    <table style="border: none !important; border-collapse: collapse;">
+        <tr style="border: none !important; background-color: transparent !important;">
+              <td align="center" style="border: none !important; padding-right: 20px;">
+                    <img src="assets/logo-pens.png" width="120">
+              </td>
+              <td width="80" style="border: none !important; vertical-align: middle;">
+                    Nama <br><br>
+                    Kelas <br><br>
+                    NRP
+              </td>
+              <td style="border: none !important; vertical-align: middle;">
+                    : Nur Aini Agusthina <br><br>
+                    : 3 S.Tr. Teknik Informatika B <br><br>
+                    : 3124600050
+              </td>
         </tr>
     </table>
-
+        
 **Dosen Pengampu:** Dr. Ferry Astika Saputra, S.T., M.Sc.
 </div>
 
