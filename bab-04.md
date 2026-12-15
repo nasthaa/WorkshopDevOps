@@ -365,7 +365,7 @@ docker compose down --rmi local
 > - Konfigurasi tampil lengkap, tiga service terdeteksi
 - [x] `flask-app` berstatus `healthy`.  
 ![checklist 2](assets/bab-4/checklist-02.png)
-- [x] HTTP port 8080 menghasilkan redirect 301.
+- [x] HTTP port 8080 menghasilkan redirect 301.  
 ![checklist 3](assets/bab-4/checklist-03.png)
 - [x] HTTPS port 8443 menampilkan halaman Apache.  
 ![checklist 4](assets/bab-4/checklist-04.png)
