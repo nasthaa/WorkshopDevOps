@@ -1,0 +1,4 @@
+# Exclude Paket A
+paket-a/
+assets/paket-a/
+paket-a.md
