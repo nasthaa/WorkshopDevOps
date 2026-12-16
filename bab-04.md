@@ -2,27 +2,20 @@
 
 # Bab 4: Nginx, Apache, Flask, dan TLS dengan Docker Compose
 
-<div>
-    <table>
-        <tr>
-            <td align="center" width="120">
-                <img src="assets/logo-pens.png" width="120">
-            </td>
-            <td width="80">
-                Nama <br><br>
-                Kelas <br><br>
-                NRP
-            </td>
-            <td width="200">
-                : Nur Aini Agusthina <br><br>
-                : 3 S.Tr. Teknik Informatika B <br><br>
-                : 3124600050
-            </td>
-        </tr>
-    </table>
+<img src="assets/logo-pens.png" width="120" align="left" hspace="8">
 
-**Dosen Pengampu:** Dr. Ferry Astika Saputra, S.T., M.Sc.
-</div>
+<pre>
+    Nama  : Nur Aini Agusthina
+    
+    Kelas : 3 S.Tr. Teknik Informatika B
+    
+    NRP   : 3124600050
+</pre>
+<div clear="left"/>
+        
+**Dosen Pengampu:** Dr. Ferry Astika Saputra, S.T., M.Sc.  
+
+<br>
 
 Topik utama: Apache httpd, Nginx, virtual host, reverse proxy, TLS.
 
