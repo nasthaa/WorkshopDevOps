@@ -1,4 +1,4 @@
-# WorkshopDevOps
+# Workshop DevOps
 
 <img src="assets/logo-pens.png" width="120" align="left" hspace="8">
 
