@@ -19,6 +19,14 @@
 
 Topik utama: hardening container, secrets, Trivy, private registry.
 
+## Tujuan Pembelajaran dan Kompetensi Utama
+
+- Mengidentifikasi attack surface umum Docker: root container, exposed socket, hardcoded secret, image rentan, dan resource abuse.
+- Menerapkan non-root user, read-only filesystem, drop capabilities, dan resource limits.
+- Memindai image dengan Trivy untuk menemukan CVE dan misconfiguration.
+- Membangun private registry untuk push/pull image internal.
+- Memahami posisi Docker Bench for Security sebagai audit baseline host.
+
 > **Perbaikan keamanan terhadap draf awal.** Registry tidak dijalankan menggunakan HTTP anonim. Lab ini menggunakan TLS, autentikasi `htpasswd` bcrypt, dan port loopback. Trivy memindai arsip image sehingga container scanner tidak memerlukan mount `/var/run/docker.sock`.
 > 
 > **Revisi November 2026.** (1) Network aplikasi dan registry tidak lagi `internal: true`, karena Docker tidak memasang port publish untuk container yang hanya terhubung ke network internal. (2) Secret dan aset registry dilindungi oleh direktori `0700`, sedangkan filenya `0444` dan di-bind-mount satu per satu, sehingga proses non-root dan proses tanpa capability DAC tetap dapat membacanya. (3) Health check membaca secret, bukan hanya memeriksa keberadaan file. (4) Push ke `localhost` tidak lagi dianggap bukti validasi TLS. (5) Negative test read-only, seccomp, swap, identitas image, dan pencarian nilai secret diperketat.
