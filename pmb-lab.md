@@ -15,8 +15,6 @@
         
 **Dosen Pengampu:** Dr. Ferry Astika Saputra, S.T., M.Sc.  
 
-<br>
-
 ## Arsitektur Laboratorium dan Prasyarat Lingkungan
 
 ```mermaid
